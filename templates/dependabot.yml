@@ -1,0 +1,48 @@
+# ==============================================================================
+# Dependabot Configuration for Obsidian Plugin i18n Fork
+# ==============================================================================
+# 【4層ブランチ戦略とフォークリポジトリにおける運用上の注意点】
+#
+# 1. 4層ブランチ構成:
+#    - upstream (本家) -> i18n-core -> l10n-ja -> feat-localize -> master/main (BRAT配布)
+#
+# 2. npm のターゲットブランチ (target-branch: "i18n-core"):
+#    - 本フォークは「4層ブランチ戦略」を採用しており、多言語化コードの最上流は `i18n-core` です。
+#    - 最下流の `master`/`main` や中間ブランチに対して依存関係のPRを作成・マージすると、
+#      次回 upstream からの追従同期（upstream -> i18n-core -> l10n-ja -> feat-localize -> master）
+#      の際に package.json や lockfile の深刻なマージコンフリクトや巻き戻りが発生します。
+#    - そのため、npm の更新PRは必ず最上流の `i18n-core` をターゲットとします。
+#      マージ後は通常の運用フローに従い、下流ブランチ（l10n-ja, feat-localize, master）へ
+#      順次カスケードマージを行ってください。
+#
+# 3. 依存関係の大幅更新に関する原則（本家 upstream 優先）:
+#    - 本リポジトリは upstream（本家）が存在するフォークリポジトリです。
+#    - メジャーバージョンアップやビルドツールの刷新など、大規模な依存関係の更新は
+#      原則として upstream 側で実施されるべきです。
+#    - フォーク側で先行して依存パッケージを大幅に更新すると、本家の最新コミットを取り込む際に
+#      コードや型定義の非互換性、lockfile の不整合が生じる原因となります。
+#    - Dependabot からの提案は、原則として「セキュリティ脆弱性の解消（Critical / High）」や
+#      「安全なパッチ更新」に限定し、破壊的変更や大幅なバージョンアップを伴うPRは
+#      upstream 側での対応を待つかクローズすることを推奨します。
+#
+# 4. スケジュールとPR上限:
+#    - 追従メンテナンスの負荷を低減し、PRの乱立（ノイズ）を抑制するため、
+#      実行間隔は `monthly`（月次）、同時オープンPR上限は `3` に設定しています。
+# ==============================================================================
+
+version: 2
+updates:
+  # GitHub Actions ワークフローの依存関係監視
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+
+  # npm パッケージの依存関係監視（4層ブランチの最上流 i18n-core を対象）
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "i18n-core"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3

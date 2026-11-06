@@ -76,11 +76,13 @@ obsidian-i18n-ops/
 ├── templates/                      # プラグイン配置用汎用テンプレート
 │   ├── i18n.ts                     # 軽量i18nアダプター（Zero-dependency & 動的ロード対応）
 │   ├── localize.json               # 動的多言語対応用テンプレート
+│   ├── dependabot.yml              # 4層ブランチ対応Dependabot設定テンプレート
 │   ├── i18n-ci.yml                 # 多言語化フォーク用高速CI
 │   ├── brat-release.yml            # BRAT用CalVer自動リリースワークフロー
 │   └── upstream-sync.yml           # プラグイン用upstream同期ワークフロー
-├── scripts/                        # 検証スクリプト
-│   └── check-i18n.mjs              # 辞書・プレースホルダー検証スクリプト
+├── scripts/                        # 検証・管理スクリプト
+│   ├── check-i18n.mjs              # 辞書・プレースホルダー検証スクリプト
+│   └── setup-repo-security.ps1     # セキュリティ＆ルールセット一括適用スクリプト (PowerShell)
 ├── prompts/                        # AI指示書
 │   ├── antigravity-init.md         # 初回全コードi18n化用指示書（Antigravity用）
 │   └── antigravity-sync.md         # 日々の差分同期・コンフリクト解消・翻訳指示書（Antigravity用）
